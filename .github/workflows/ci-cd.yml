@@ -191,6 +191,10 @@ jobs:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/deppi_test
           REDIS_URL: redis://localhost:6379
 
+      - name: Test database backup and restore
+        working-directory: .
+        run: bash scripts/test-backup.sh
+
   # Security Scan
   security-scan:
     name: Security Scan
@@ -261,7 +265,10 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Validate deploy readiness script
-        run: bash scripts/test-deploy-readiness.sh
+        run: |
+          bash scripts/test-deploy-readiness.sh
+          bash scripts/test-deploy-recovery.sh
+          bash scripts/test-monitor-site.sh
 
       - name: Build and push Docker image
         id: image

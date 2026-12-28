@@ -5,6 +5,7 @@ import { AnaisService } from '../../services/anais.service';
 import { NotificationService } from '../../../../core/services/notification.service';
 import { UploadService } from '../../../../core/services/upload.service';
 import { extrairLinkPdf } from '../../anais.utils';
+import { protegerExportacaoQuill } from '../../../../shared/utils/quill-seguro';
 
 @Component({
   standalone: false,
@@ -52,7 +53,7 @@ import { extrairLinkPdf } from '../../anais.utils';
               type="text"
               class="input-modern"
               formControlName="authors"
-              placeholder="Ex: Nome Sobrenome, Nome Sobrenome"
+              placeholder="Ex: SOBRENOME, Nome; SOBRENOME, Nome"
             />
           </div>
 
@@ -335,6 +336,7 @@ export class AnaisArtigoFormComponent implements OnInit {
       import('quill')
         .then((quillModule) => {
           const actualQuill: any = quillModule.default || quillModule;
+          protegerExportacaoQuill(actualQuill);
           (window as any).Quill = actualQuill;
           this.quillReady = true;
         })
